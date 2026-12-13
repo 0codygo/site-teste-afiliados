@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Tela de PC</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#111;color:#fff}
+.barra{position:sticky;top:0;background:#222;padding:10px;display:flex;gap:8px;z-index:10;flex-wrap:wrap}
+.barra input{flex:1;min-width:160px;padding:11px;border-radius:10px;border:0;font-size:15px}
+.barra button{padding:11px 14px;border-radius:10px;border:0;background:#ff5a1f;color:#fff;font-weight:bold;cursor:pointer}
+.barra button.sec{background:#444}
+#palco{overflow:auto;-webkit-overflow-scrolling:touch;background:#333;min-height:70vh}
+#moldura{transform-origin:top left;background:#fff}
+iframe{border:0;display:block;background:#fff}
+.dica{padding:12px;text-align:center;color:#ccc;font-size:14px}
+</style>
+</head>
+<body>
+<div class="barra">
+<input id="url" value="https://htmlpreview.github.io/?https://github.com/0codygo/site-teste-afiliados/blob/main/index.html">
+<button onclick="abrir()">Abrir</button>
+<button class="sec" onclick="zoom(-0.1)">−</button>
+<button class="sec" onclick="zoom(0.1)">+</button>
+<button class="sec" onclick="ajustar()">Ajustar à tela</button>
+<button class="sec" onclick="telaCheia()">Tela cheia</button>
+</div>
+<div id="palco"><div id="moldura"><iframe id="quadro" width="1280" height="800"></iframe></div></div>
+<p class="dica">A página abre como num PC de 1280px, encolhida proporcionalmente, sem achatar. Vire o celular deitado para ver maior e use + e − para dar zoom.</p>
+<script>
+let escala=1;
+const quadro=document.getElementById('quadro');
+const moldura=document.getElementById('moldura');
+function aplicar(){moldura.style.transform='scale('+escala+')';moldura.style.width=(1280*escala)+'px';moldura.style.height=(800*escala)+'px';}
+function ajustar(){escala=document.documentElement.clientWidth/1280;aplicar();}
+function zoom(d){escala=Math.max(0.1,Math.min(2,escala+d));aplicar();}
+function abrir(){let u=document.getElementById('url').value.trim();if(u&&!/^https?:\/\//.test(u))u='https://'+u;quadro.src=u;}
+function telaCheia(){const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen();}
+window.addEventListener('resize',ajustar);
+abrir();ajustar();
+</script>
+</body>
+</html>
