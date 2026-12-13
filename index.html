@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loja Exemplo — Ofertas e Achadinhos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#fff7f0;color:#222}
+header{position:sticky;top:0;background:#ff5a1f;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+header b{font-size:20px}
+.hero{padding:44px 20px;text-align:center;background:linear-gradient(135deg,#ff5a1f,#ffb03a);color:#fff}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero p{font-size:17px;margin-bottom:20px}
+.btn{display:inline-block;background:#222;color:#fff;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.destaque{padding:36px 20px;text-align:center}
+.destaque .midia{width:min(88vw,380px);aspect-ratio:1;margin:18px auto;border-radius:24px;background:linear-gradient(135deg,#ffd9a0,#ff8a5b);display:flex;align-items:center;justify-content:center;font-size:64px}
+.catalogo{padding:30px 16px 90px}
+.catalogo h2,.destaque h2{text-align:center;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:900px;margin:auto}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:center}
+.card .foto{aspect-ratio:1;border-radius:14px;background:#ffe7d6;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:10px}
+.preco{color:#ff5a1f;font-weight:bold;font-size:19px;margin:6px 0 10px}
+.tag{display:inline-block;background:#eee;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:8px}
+.card button,.card a{display:block;width:100%;padding:11px;border-radius:999px;border:0;background:#ff5a1f;color:#fff;font-weight:bold;text-decoration:none;cursor:pointer}
+.card a{background:#222}
+#carrinho{position:fixed;left:14px;right:14px;bottom:14px;background:#25d366;color:#fff;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<header><b>Loja Exemplo</b><span>🛒 <span id="qtd">0</span></span></header>
+<section class="hero">
+<h1>Ofertas que valem a pena</h1>
+<p>Produtos próprios e achadinhos selecionados, direto no seu celular.</p>
+<a class="btn" href="#catalogo">Ver produtos</a>
+</section>
+<section class="destaque">
+<h2>Destaque da semana</h2>
+<div class="midia">🎁</div>
+<p>Produto em destaque com preço especial por tempo limitado.</p>
+</section>
+<section class="catalogo" id="catalogo">
+<h2>Catálogo</h2>
+<div class="grid" id="grid"></div>
+</section>
+<button id="carrinho" onclick="pedir()">Pedir pelo WhatsApp</button>
+<script>
+const produtos=[
+{nome:'Produto Próprio 1',preco:49.9,emoji:'🧴',tipo:'proprio'},
+{nome:'Produto Próprio 2',preco:79.9,emoji:'👕',tipo:'proprio'},
+{nome:'Produto Próprio 3',preco:29.9,emoji:'🎧',tipo:'proprio'},
+{nome:'Achadinho Shopee 1',preco:19.9,emoji:'💄',tipo:'afiliado'},
+{nome:'Achadinho Shopee 2',preco:39.9,emoji:'🏠',tipo:'afiliado'},
+{nome:'Achadinho Shopee 3',preco:59.9,emoji:'⌚',tipo:'afiliado'}
+];
+let carrinho=[];
+const grid=document.getElementById('grid');
+produtos.forEach((p,i)=>{
+const d=document.createElement('div');d.className='card';
+d.innerHTML='<div class="foto">'+p.emoji+'</div><span class="tag">'+(p.tipo==='proprio'?'Produto próprio':'Afiliado Shopee')+'</span><h3>'+p.nome+'</h3><div class="preco">R$ '+p.preco.toFixed(2).replace('.',',')+'</div>'+(p.tipo==='proprio'?'<button onclick="add('+i+')">Adicionar ao carrinho</button>':'<a href="https://shopee.com.br" target="_blank" rel="noopener">Ver na Shopee</a>');
+grid.appendChild(d);
+});
+function add(i){carrinho.push(produtos[i]);document.getElementById('qtd').textContent=carrinho.length;}
+function pedir(){
+if(!carrinho.length){alert('Adicione um produto próprio primeiro.');return;}
+let total=0;let linhas=carrinho.map(p=>{total+=p.preco;return '- '+p.nome+' — R$ '+p.preco.toFixed(2).replace('.',',');});
+let msg='Olá! Quero pedir:\n'+linhas.join('\n')+'\nTotal: R$ '+total.toFixed(2).replace('.',',');
+window.open('https://wa.me/5500000000000?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
